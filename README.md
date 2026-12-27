@@ -56,7 +56,32 @@ No regular spawns during the boss — only his summoned drones.
 
 ## Tech
 
-Single static `index.html`, Three.js 0.158 via CDN, 100% procedural geometry
-and generated WebAudio sounds (no asset files). Arena reuses our own
+Single static `index.html`, Three.js 0.158 via CDN, 100% procedural geometry,
+canvas-generated textures and generated WebAudio sounds (no asset files).
+Arena reuses our own
 [anime-town-prototype](https://github.com/Riyanghouri353/anime-town-prototype)
 Sunset Lane street. All content original.
+
+## Graphics & smoothness (v3)
+
+- **Real buildings:** multi-story shops with plaster/brick/panel canvas
+  facades, parapet roofs, balconies with railings, rooftop water tanks /
+  antennas / satellite dishes / AC units, drain pipes, glass storefronts
+  with lit interiors (shelves, lamps, counters), glass doors, lit signboards
+  + hanging signs, and 4 window styles (curtains, reflective, blinds, plant)
+  via an instanced texture atlas. Distant city skyline with lit windows.
+- **Street detail:** puddles, manholes, drains, traffic cones, bins, parked
+  scooter, utility poles with transformers and sagging wires, glowing
+  street lamps, denser cherry trees.
+- **Realistic materials/lighting:** MeshStandardMaterial (roughness/metalness)
+  for buildings, street, metal bots and guns; warm sunset sun + cool rim
+  light, soft shadows, fake AO at building bases, contact shadows under the
+  player and bots. Characters stay stylized for readability.
+- **Smoothness:** static geometry merged by material + InstancedMesh for
+  windows/AC/lanterns/trees/poles (draw calls ~573 → ~390 at spawn in
+  headless test), pooled particles/tracers/bolts, shared geometries/materials,
+  damped camera/aim, velocity-smoothed movement, joystick deadzone + curve.
+- **Adaptive quality:** FPS counter (bottom-left) and quality selector on the
+  start/pause screens — **Auto** (default) steps pixel ratio
+  1.75 → 1.4 → 1.15 → 1.0, shadow size/off and particle counts to hold frame
+  rate; or force **High / Medium / Low**.
